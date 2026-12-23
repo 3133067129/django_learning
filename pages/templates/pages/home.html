@@ -10,11 +10,15 @@
     <p>This is my third Django Page.</p>
     <h2>Products manage</h2>
     <p>Product ID: 25</p>
-    <a href="{% url 'product_detail' product_id=25 %}">
+    <p>
+        <a href="{% url 'product_detail' product_id=25 %}">
         browser product detail
-    </a>
-    <a href="{% url 'about' %}">
+        </a>
+    </p>
+    <p>
+        <a href="{% url 'about' %}">
         about us
-    </a>
+        </a>
+    </p>
 </body>
 </html>
