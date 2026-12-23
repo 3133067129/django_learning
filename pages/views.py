@@ -1,12 +1,9 @@
-from django.shortcuts import render
 from django.http import HttpResponse
+from django.shortcuts import render
+
 
 def home(request):
-    return HttpResponse(
-        "<h1>Welcome to Django!</h1>" 
-        "<p>This is my third Django Page</p>"
-        "<p>Django backend run successfully!</p>"
-    )
+    return render(request, 'pages/home.html')
 
 
 def about(request):
