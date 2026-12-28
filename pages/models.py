@@ -1,6 +1,21 @@
 from django.db import models
 
+class Category(models.Model):
+    name = models.CharField(
+        max_length=100,
+        unique=True,
+        verbose_name="分类名称",
+    )
 
+    description = models.TextField(
+        blank=True,
+        verbose_name="分类描述"
+    )
+
+    def __str__(self):
+        return self.name
+
+    
 class Product(models.Model):
     name=models.CharField(
         max_length=100,
@@ -12,6 +27,15 @@ class Product(models.Model):
         verbose_name='产品型号',
     )
 
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name='products',
+        blank=True,
+        null=True,
+        verbose_name='商品分类',
+    )
+    
     sku=models.CharField(
         max_length=50,
         unique=True,
@@ -49,5 +73,8 @@ class Product(models.Model):
         verbose_name='更新时间'
     )
 
+
     def __str__(self):
         return self.name
+
+
